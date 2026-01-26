@@ -1,0 +1,35 @@
+CREATE TABLE users (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    role ENUM('user', 'admin') NOT NULL DEFAULT 'user',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE vehicles (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    make VARCHAR(100) NOT NULL,
+    model VARCHAR(100) NOT NULL,
+    year INT NOT NULL,
+    submitter_id BIGINT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_vehicles_submitter
+        FOREIGN KEY (submitter_id)
+        REFERENCES users(id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT chk_vehicle_year
+        CHECK (year >= 1800 AND year <= YEAR(CURDATE()) + 1),
+
+    -- User cannot submit exact same car multiple times
+    CONSTRAINT uk_vehicle_make_model_year_submitter UNIQUE (make, model, year, submitter_id)
+);
+
+CREATE INDEX idx_users_username ON users(username);
+CREATE INDEX idx_users_role ON users(role);
+CREATE INDEX idx_vehicles_submitter ON vehicles(submitter_id);
+CREATE INDEX idx_vehicles_make_model ON vehicles(make, model);
+CREATE INDEX idx_vehicles_year ON vehicles(year);

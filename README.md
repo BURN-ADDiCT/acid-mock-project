@@ -1,0 +1,8 @@
+# Build the jar file
+Execute the `build-and-move-jar-file.sh` script with elevated privileges.
+Resulting jar file is a self-contained, fat jar.
+
+# Prepare for successful run
+If Docker installed, run the `data/mysql-8.0-docker.sh` script.
+If Docker not installed, we will need to run the MySQL DB with the same details as in the docker script, if different details are used, then the correct details should be used in the application.properties file.
+
